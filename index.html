@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 1.5: Clinical Presentation and Diagnosis of CAD</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #154360;
+            --secondary-blue: #1B4F72;
+            --light-blue: #5DADE2;
+            --accent-gold: #F39C12;
+            --accent-red: #E74C3C;
+            --success-green: #27AE60;
+            --warning-red: #E74C3C;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4F8 0%, #D6EAF8 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Top Navigation Bar */
+        .top-nav {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-btn {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dropdown-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            top: 45px;
+            right: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 10000;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            border-left-color: var(--light-blue);
+        }
+        
+        .dropdown-item-title {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        
+        .dropdown-item-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: var(--light-blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Slide Container */
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Lecture Header */
+        .lecture-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .lecture-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .lecture-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Slide Content */
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            flex-grow: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-number {
+            color: var(--light-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .slide h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 4px solid var(--light-blue);
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: var(--secondary-blue);
+            font-size: 1.6rem;
+            margin: 30px 0 20px;
+            font-weight: 600;
+        }
+        
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .slide ul, .slide ol {
+            margin: 20px 0 20px 30px;
+            line-height: 1.8;
+        }
+        
+        .slide li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        /* Statistics Boxes */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-left: 5px solid var(--accent-gold);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .info-box.alert {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border-left-color: var(--warning-red);
+        }
+        
+        .info-box.success {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-left-color: var(--success-green);
+        }
+        
+        .info-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table thead {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+        
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        table tbody tr:hover {
+            background: var(--bg-light);
+        }
+        
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: #E0E0E0;
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--light-blue), var(--primary-blue));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-counter {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+        
+        /* Key Takeaway Box */
+        .takeaway {
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .takeaway strong {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Quote Box */
+        .quote-box {
+            background: var(--bg-light);
+            border-left: 5px solid var(--light-blue);
+            padding: 25px;
+            margin: 25px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .quote-author {
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        /* Resources Section */
+        .resources {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .resources h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 5px 10px 5px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .resource-link:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .lecture-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide h2 {
+                font-size: 1.6rem;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .top-nav {
+                padding: 10px 15px;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                border: 1px solid #E0E0E0;
+                margin-top: 10px;
+            }
+            
+            .nav-link, .dropdown-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <a href="https://lectures-module1.vercel.app/" class="nav-brand">
+            📚 Module 1 Lectures
+        </a>
+        
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        
+        <div class="nav-menu" id="navMenu">
+            <!-- Lecture Navigation Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📖 Lectures ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="https://lecture-1-m1.vercel.app/" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.1</div>
+                            <div class="dropdown-item-subtitle">Global Burden of CVD</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.2_healthcare_disparities.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.2</div>
+                            <div class="dropdown-item-subtitle">Healthcare Disparities</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.3_prevention_risk_reduction.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.3</div>
+                            <div class="dropdown-item-subtitle">Prevention & Risk Reduction</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.4_atherosclerosis_cad.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.4</div>
+                            <div class="dropdown-item-subtitle">Atherosclerosis & CAD</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item" style="background: var(--light-blue); color: white; cursor: default;">
+                        <div class="dropdown-item-title">✓ Lecture 1.5 (Current)</div>
+                        <div class="dropdown-item-subtitle">Clinical Presentation & Diagnosis</div>
+                    </div>
+                    <div class="dropdown-item" style="opacity: 0.5; cursor: not-allowed;">
+                        <div class="dropdown-item-title">Lecture 1.6</div>
+                        <div class="dropdown-item-subtitle">Coming Soon</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Jump to Section Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📍 Jump to Section ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item" onclick="jumpToSlide(1)">
+                        <div class="dropdown-item-title">Introduction <span class="section-badge">Slide 1</span></div>
+                        <div class="dropdown-item-subtitle">Learning objectives</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(2)">
+                        <div class="dropdown-item-title">Clinical Presentations <span class="section-badge">Slides 2-5</span></div>
+                        <div class="dropdown-item-subtitle">Angina patterns, atypical symptoms</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(6)">
+                        <div class="dropdown-item-title">Physical Examination <span class="section-badge">Slides 6-7</span></div>
+                        <div class="dropdown-item-subtitle">Cardiovascular exam, signs</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(8)">
+                        <div class="dropdown-item-title">Diagnostic Testing <span class="section-badge">Slides 8-12</span></div>
+                        <div class="dropdown-item-subtitle">ECG, stress tests, imaging</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(13)">
+                        <div class="dropdown-item-title">Risk Stratification <span class="section-badge">Slides 13-14</span></div>
+                        <div class="dropdown-item-subtitle">Pre-test probability, algorithms</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(15)">
+                        <div class="dropdown-item-title">Summary <span class="section-badge">Slide 15</span></div>
+                        <div class="dropdown-item-subtitle">Key takeaways & resources</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📥 Resources ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="https://www.acc.org/guidelines/clinical-guidance-topics/chest-pain" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📄 ACC Chest Pain Guidelines</div>
+                            <div class="dropdown-item-subtitle">2021 Updated recommendations</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000768" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">🎥 AHA Angina Statement</div>
+                            <div class="dropdown-item-subtitle">Evaluation and diagnosis</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.jacc.org/doi/10.1016/j.jacc.2021.07.053" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📊 JACC Stress Testing</div>
+                            <div class="dropdown-item-subtitle">Appropriate use criteria</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.nejm.org/doi/full/10.1056/NEJMra1912607" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📖 NEJM CAD Diagnosis</div>
+                            <div class="dropdown-item-subtitle">Clinical review</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32519-2/fulltext" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📝 Lancet Stable CAD</div>
+                            <div class="dropdown-item-subtitle">Management guidelines</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.120.047263" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">💬 Circulation Imaging Review</div>
+                            <div class="dropdown-item-subtitle">Cardiac CT and MRI</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="https://lectures-module1.vercel.app/" class="nav-link">← All Lectures</a>
+        </div>
+    </nav>
+
+    <div class="slide-container">
+        <!-- Lecture Header -->
+        <div class="lecture-header">
+            <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h1 class="lecture-title">Clinical Presentation and Diagnosis of CAD</h1>
+                    <div class="lecture-meta">
+                        <span>📅 January 15, 2026</span>
+                        <span>⏱️ 90 minutes</span>
+                        <span>📍 Week 2 • Lecture 5</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;">Dr. Joseph S. Alpert, MD</div>
+                    <div style="font-size: 1rem; opacity: 0.9;">Professor of Medicine</div>
+                    <div style="font-size: 0.95rem; opacity: 0.85;">University of Arizona College of Medicine</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+        </div>
+
+        <!-- Slide 1: Title & Objectives -->
+        <div class="slide active">
+            <div class="slide-number">SLIDE 1 OF 15</div>
+            <h2>Clinical Presentation and Diagnosis of Coronary Artery Disease</h2>
+            
+            <div style="text-align: center; padding: 40px 0;">
+                <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 30px;">🩺</div>
+                <p style="font-size: 1.5rem; color: var(--primary-blue); font-weight: 600; margin-bottom: 20px;">
+                    From Symptom Recognition to Accurate Diagnosis
+                </p>
+                <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 40px;">
+                    Evidence-Based Approaches to Identifying Coronary Artery Disease
+                </p>
+            </div>
+            
+            <div class="info-box">
+                <h4>🎯 Learning Objectives</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Recognize typical and atypical presentations of coronary artery disease</li>
+                    <li>Perform a focused cardiovascular examination for CAD assessment</li>
+                    <li>Select appropriate diagnostic tests based on pre-test probability</li>
+                    <li>Interpret common non-invasive and invasive cardiac tests</li>
+                    <li>Apply risk stratification algorithms to guide management decisions</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "The art of medicine consists of amusing the patient while nature cures the disease. But the science of cardiology demands that we accurately diagnose before we can effectively treat."
+                <div class="quote-author">— Dr. Joseph S. Alpert, MD</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Clinical Presentations Overview -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 2 OF 15</div>
+            <h2>Clinical Presentations of Coronary Artery Disease</h2>
+            
+            <h3>The Spectrum of CAD Presentations</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Presentation</th>
+                        <th>Characteristics</th>
+                        <th>Prevalence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Asymptomatic (Silent)</strong></td>
+                        <td>No symptoms, discovered incidentally or on screening</td>
+                        <td>20-30% of CAD patients</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stable Angina</strong></td>
+                        <td>Predictable chest discomfort with exertion, relieved by rest</td>
+                        <td>50-60% of CAD presentations</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Acute Coronary Syndrome</strong></td>
+                        <td>Unstable angina, NSTEMI, STEMI</td>
+                        <td>30-40% of initial CAD presentations</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Sudden Cardiac Death</strong></td>
+                        <td>Abrupt loss of consciousness, often due to VF</td>
+                        <td>First manifestation in 15-20% of CAD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heart Failure</strong></td>
+                        <td>Ischemic cardiomyopathy from chronic ischemia</td>
+                        <td>10-15% of CAD presentations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arrhythmias</strong></td>
+                        <td>Atrial or ventricular arrhythmias due to ischemia/scar</td>
+                        <td>5-10% of presentations</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box alert">
+                <h4>⚠️ The Silent Killer</h4>
+                <p><strong>Up to 20-30% of myocardial infarctions are "silent"</strong> (discovered later on ECG). This is particularly common in:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Diabetic patients (diabetic neuropathy blunts pain)</li>
+                    <li>Elderly patients (altered pain perception)</li>
+                    <li>Women (more likely to have atypical symptoms)</li>
+                    <li>Post-transplant patients (denervated hearts)</li>
+                </ul>
+            </div>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Of MI Patients Have Preceding Angina Symptoms</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--warning-red), #C0392B);">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Present With MI as First Manifestation of CAD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Classic Angina Pectoris -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 3 OF 15</div>
+            <h2>Classic Angina Pectoris: The Hallmark Presentation</h2>
+            
+            <h3>The Diamond-Forrester Classic Angina Triad</h3>
+            <div class="info-box success">
+                <h4>✓ Three Essential Features (All Must Be Present)</h4>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Substernal chest discomfort</strong> (pressure, tightness, squeezing, heaviness)</li>
+                    <li><strong>Provoked by exertion or emotional stress</strong></li>
+                    <li><strong>Relieved by rest or nitroglycerin within 5-10 minutes</strong></li>
+                </ol>
+            </div>
+            
+            <h3>Classification by Symptom Typicality</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Criteria</th>
+                        <th>Likelihood of CAD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Typical Angina</strong></td>
+                        <td>All 3 features present</td>
+                        <td>High (70-90% in men >60)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Atypical Angina</strong></td>
+                        <td>2 of 3 features present</td>
+                        <td>Intermediate (30-70%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Non-Cardiac Chest Pain</strong></td>
+                        <td>≤1 feature present</td>
+                        <td>Low (10-30%)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Detailed Symptom Characteristics</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Typical Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Location</strong></td>
+                        <td>Substernal, left chest; may radiate to left arm, jaw, neck, back</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quality</strong></td>
+                        <td>"Pressure," "squeezing," "tightness," "heaviness," "band-like"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Duration</strong></td>
+                        <td>2-10 minutes (stable angina); >10-20 minutes suggests ACS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Triggers</strong></td>
+                        <td>Exertion, cold weather, heavy meals, emotional stress</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relief</strong></td>
+                        <td>Rest, nitroglycerin (within 5 minutes)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Associated Symptoms</strong></td>
+                        <td>Dyspnea, diaphoresis, nausea, fatigue</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="takeaway">
+                <strong>Clinical Pearl:</strong> Angina is rarely described as "pain." Patients often deny chest "pain" but acknowledge discomfort, pressure, or tightness. Ask: "Do you have any chest discomfort, pressure, or heaviness?"
+            </div>
+        </div>
+
+        <!-- Slide 4: Atypical Presentations -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 4 OF 15</div>
+            <h2>Atypical Presentations: Don't Miss These</h2>
+            
+            <h3>Angina Equivalents (Symptoms Without Chest Pain)</h3>
+            <ul>
+                <li><strong>Dyspnea on exertion</strong> - Most common angina equivalent</li>
+                <li><strong>Excessive fatigue</strong> - Particularly with minimal exertion</li>
+                <li><strong>Diaphoresis</strong> - Unexplained sweating with activity</li>
+                <li><strong>Nausea/indigestion</strong> - Especially with exertion</li>
+                <li><strong>Palpitations</strong> - May indicate ischemia-induced arrhythmia</li>
+                <li><strong>Pre-syncope/syncope</strong> - Ischemia causing transient LV dysfunction</li>
+            </ul>
+            
+            <h3>High-Risk Populations for Atypical Presentation</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Population</th>
+                        <th>Atypical Features</th>
+                        <th>Clinical Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Women</strong></td>
+                        <td>More likely: nausea, dyspnea, fatigue, back/jaw pain; less likely: chest pain</td>
+                        <td>50% of women present without chest pain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diabetics</strong></td>
+                        <td>Silent ischemia common (autonomic neuropathy); dyspnea, fatigue predominate</td>
+                        <td>Up to 40% have silent MI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Elderly (>75)</strong></td>
+                        <td>Dyspnea, confusion, weakness; chest pain less prominent</td>
+                        <td>Higher mortality due to delayed recognition</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chronic Kidney Disease</strong></td>
+                        <td>Dyspnea, edema; uremic symptoms may mask angina</td>
+                        <td>3-5x higher CVD mortality</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box alert">
+                <h4>⚠️ Gender Differences in Presentation</h4>
+                <p><strong>Women with MI are more likely than men to present with:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>No chest pain (42% vs 31% in men)</li>
+                    <li>Upper back pain, jaw pain</li>
+                    <li>Nausea, vomiting</li>
+                    <li>Dyspnea, fatigue as primary symptoms</li>
+                    <li>Symptoms during rest or sleep (vs exertional in men)</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Result:</strong> Women have longer delays to treatment and higher mortality from MI.</p>
+            </div>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Of Women Present Without Chest Pain During MI</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Of Diabetics Have Silent MI</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: CCS Classification -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 5 OF 15</div>
+            <h2>Canadian Cardiovascular Society (CCS) Angina Classification</h2>
+            
+            <h3>Grading Angina Severity</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Description</th>
+                        <th>Examples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Class I</strong></td>
+                        <td>Angina only with strenuous, rapid, or prolonged exertion. Ordinary physical activity does not cause angina.</td>
+                        <td>Running, heavy lifting, climbing several flights quickly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Class II</strong></td>
+                        <td>Slight limitation of ordinary activity. Angina with walking >2 blocks or climbing >1 flight of stairs at normal pace.</td>
+                        <td>Walking uphill, walking in cold, walking after meals</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Class III</strong></td>
+                        <td>Marked limitation of ordinary physical activity. Angina with walking 1-2 blocks or climbing 1 flight of stairs at normal pace.</td>
+                        <td>Walking on level ground, mild exertion, dressing</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Class IV</strong></td>
+                        <td>Inability to carry on any physical activity without discomfort. Angina may be present at rest.</td>
+                        <td>Rest angina, minimal activity triggers symptoms</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Clinical Utility of CCS Classification</h3>
+            <ul>
+                <li><strong>Standardizes communication</strong> among healthcare providers</li>
+                <li><strong>Guides treatment intensity</strong> (Class I-II: medical therapy; Class III-IV: consider revascularization)</li>
+                <li><strong>Tracks disease progression</strong> or response to therapy</li>
+                <li><strong>Risk stratification</strong> (higher class = worse prognosis)</li>
+                <li><strong>Quality of life assessment</strong> (functional status)</li>
+            </ul>
+            
+            <div class="info-box">
+                <h4>💡 Clinical Application</h4>
+                <p><strong>Example Documentation:</strong></p>
+                <p style="font-style: italic; margin-top: 10px;">"62-year-old male with CCS Class II angina. Reports substernal chest pressure when walking uphill or climbing 2 flights of stairs, relieved within 5 minutes of rest or with sublingual nitroglycerin. No rest symptoms. Functional status has been stable over the past 3 months."</p>
+            </div>
+            
+            <div class="takeaway">
+                <strong>Prognostic Value:</strong> Patients with CCS Class III-IV angina have significantly higher event rates and should be considered for early invasive evaluation and revascularization.
+            </div>
+        </div>
+
+        <!-- Slide 6: Physical Examination -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 6 OF 15</div>
+            <h2>Physical Examination in CAD</h2>
+            
+            <div class="info-box">
+                <h4>💡 Examination Limitations</h4>
+                <p><strong>Key Point:</strong> Physical examination is often <strong>normal</strong> in stable CAD between episodes. The exam becomes more useful during acute events or to identify complications/comorbidities.</p>
+            </div>
+            
+            <h3>Focused Cardiovascular Examination</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Findings</th>
+                        <th>Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>General Appearance</strong></td>
+                        <td>Distress, diaphoresis, pallor</td>
+                        <td>May indicate acute ischemia/MI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vital Signs</strong></td>
+                        <td>BP (both arms), HR, RR, O2 sat</td>
+                        <td>Hypertension, tachycardia (ischemia marker); hypotension (cardiogenic shock)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peripheral Pulses</strong></td>
+                        <td>Carotid bruits, diminished pulses, cool extremities</td>
+                        <td>Suggests systemic atherosclerosis (PAD, carotid stenosis)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jugular Venous Pressure</strong></td>
+                        <td>Elevated JVP</td>
+                        <td>Right heart failure, RV infarction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cardiac Auscultation</strong></td>
+                        <td>S3 gallop, S4 gallop, murmurs</td>
+                        <td>S3: heart failure; S4: LVH, ischemia; MR: papillary muscle dysfunction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lung Examination</strong></td>
+                        <td>Rales/crackles</td>
+                        <td>Pulmonary edema from LV dysfunction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Extremities</strong></td>
+                        <td>Edema, cyanosis, xanthomas</td>
+                        <td>HF, hyperlipidemia, PAD</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Signs of Complications</h3>
+            <ul>
+                <li><strong>S3 gallop:</strong> LV systolic dysfunction, volume overload</li>
+                <li><strong>S4 gallop:</strong> LV stiffness (diastolic dysfunction), LVH, active ischemia</li>
+                <li><strong>Mitral regurgitation murmur:</strong> Papillary muscle ischemia/rupture</li>
+                <li><strong>Pericardial friction rub:</strong> Post-MI pericarditis (Dressler syndrome)</li>
+                <li><strong>Hypotension + JVD + clear lungs:</strong> RV infarction (treat with fluids, NOT diuretics)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Physical Exam Red Flags -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 7 OF 15</div>
+            <h2>Physical Examination: Red Flags</h2>
+            
+            <h3>Signs of Acute Coronary Syndrome</h3>
+            <div class="info-box alert">
+                <h4>⚠️ High-Risk Physical Findings</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Hypotension (SBP <90 mmHg):</strong> Cardiogenic shock, severe LV dysfunction</li>
+                    <li><strong>Pulmonary rales/crackles:</strong> Acute pulmonary edema from LV failure</li>
+                    <li><strong>S3 gallop:</strong> Acute heart failure</li>
+                    <li><strong>New holosystolic murmur:</strong> Acute MR (papillary muscle rupture) or VSD (septal rupture)</li>
+                    <li><strong>Asymmetric BP (>20 mmHg difference):</strong> Consider aortic dissection</li>
+                    <li><strong>Elevated JVP with clear lungs:</strong> RV infarction</li>
+                    <li><strong>Cool, clammy extremities:</strong> Poor perfusion, cardiogenic shock</li>
+                </ul>
+            </div>
+            
+            <h3>Evidence of Atherosclerotic Disease Elsewhere</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Finding</th>
+                        <th>Implication</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Carotid bruit</strong></td>
+                        <td>Carotid stenosis; 2-3x increased risk of CAD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abdominal bruit</strong></td>
+                        <td>Renal artery stenosis (secondary HTN) or AAA</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diminished peripheral pulses</strong></td>
+                        <td>Peripheral arterial disease; 50% have coexistent CAD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Xanthomas (tendinous)</strong></td>
+                        <td>Familial hypercholesterolemia; very high CAD risk</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Corneal arcus (age <50)</strong></td>
+                        <td>Hyperlipidemia (if premature)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diabetic retinopathy</strong></td>
+                        <td>End-organ damage; increased CAD risk</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="takeaway">
+                <strong>Polyvascular Disease:</strong> Atherosclerosis is a systemic disease. Finding evidence in one vascular bed (carotid, peripheral, renal) dramatically increases the likelihood of CAD and should lower the threshold for cardiac evaluation.
+            </div>
+        </div>
+
+        <!-- Slide 8: ECG -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 8 OF 15</div>
+            <h2>Electrocardiogram (ECG): The Essential First Test</h2>
+            
+            <h3>ECG Role in CAD Diagnosis</h3>
+            <div class="info-box success">
+                <h4>✓ Indications for ECG</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>ALL patients with suspected CAD</strong> should have a resting 12-lead ECG</li>
+                    <li>Obtain within <strong>10 minutes</strong> if ACS is suspected</li>
+                    <li>Serial ECGs if symptoms ongoing or recurrent</li>
+                </ul>
+            </div>
+            
+            <h3>ECG Findings in CAD</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Finding</th>
+                        <th>Interpretation</th>
+                        <th>Clinical Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Normal ECG</strong></td>
+                        <td>Does NOT exclude CAD</td>
+                        <td>50% of patients with chronic stable angina have normal resting ECG</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q waves</strong></td>
+                        <td>Prior MI (transmural)</td>
+                        <td>Pathological if ≥0.04 sec wide or ≥25% height of QRS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ST depression</strong></td>
+                        <td>Ischemia (subendocardial)</td>
+                        <td>Horizontal or downsloping >0.5 mm significant</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>ST elevation</strong></td>
+                        <td>Acute MI (STEMI), pericarditis</td>
+                        <td>≥1 mm in ≥2 contiguous leads = STEMI (urgent cath lab)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T wave inversion</strong></td>
+                        <td>Ischemia, prior MI, or variant</td>
+                        <td>Deep symmetric inversions suggest ischemia</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LVH</strong></td>
+                        <td>Longstanding HTN or AS</td>
+                        <td>Increased CAD risk; may confound stress testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LBBB</strong></td>
+                        <td>Conduction abnormality</td>
+                        <td>Makes ischemia diagnosis difficult</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Limitations of Resting ECG</h3>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Of Chronic Stable Angina Patients Have Normal Resting ECG</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">25%</div>
+                    <div class="stat-label">Of Acute MI Patients Have Initial Normal or Nondiagnostic ECG</div>
+                </div>
+            </div>
+            
+            <div class="takeaway">
+                <strong>Bottom Line:</strong> A normal resting ECG does NOT rule out CAD. If clinical suspicion is high, proceed with stress testing or other diagnostics.
+            </div>
+        </div>
+
+        <!-- Slide 9: Exercise ECG Stress Testing -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 9 OF 15</div>
+            <h2>Exercise ECG Stress Testing</h2>
+            
+            <h3>Indications and Patient Selection</h3>
+            <div class="info-box success">
+                <h4>✓ Ideal Candidates for Exercise ECG</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Able to exercise</strong> to ≥85% maximum predicted heart rate</li>
+                    <li><strong>Normal baseline ECG</strong> (or minor abnormalities)</li>
+                    <li><strong>Intermediate pre-test probability</strong> of CAD (15-65%)</li>
+                    <li><strong>Not on digoxin</strong> (causes false-positive ST changes)</li>
+                </ul>
+            </div>
+            
+            <h3>Test Protocol</h3>
+            <ul>
+                <li><strong>Most common:</strong> Bruce protocol (3-minute stages, increasing speed and incline)</li>
+                <li><strong>Target:</strong> ≥85% maximum predicted heart rate (220 - age)</li>
+                <li><strong>Duration:</strong> 6-12 minutes of exercise (optimal)</li>
+                <li><strong>Monitoring:</strong> Continuous ECG, BP every 3 min, symptoms</li>
+            </ul>
+            
+            <h3>Positive Test Criteria (Ischemia)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Definition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ST depression</strong></td>
+                        <td>≥1 mm horizontal or downsloping ST depression 60-80 ms after J point</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ST elevation</strong></td>
+                        <td>≥1 mm ST elevation in non-Q wave leads</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Symptoms</strong></td>
+                        <td>Typical angina during exercise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hypotensive response</strong></td>
+                        <td>Decrease in SBP >10 mmHg during exercise</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>High-Risk Features</h3>
+            <div class="info-box alert">
+                <h4>⚠️ Consider Urgent Angiography</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>≥2 mm ST depression</li>
+                    <li>ST depression in ≥5 leads</li>
+                    <li>ST depression lasting >6 minutes into recovery</li>
+                    <li>Exercise-induced hypotension</li>
+                    <li>Poor exercise capacity (<4 METs)</li>
+                </ul>
+            </div>
+            
+            <h3>Test Performance</h3>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">68%</div>
+                    <div class="stat-label">Sensitivity for Detecting CAD</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">77%</div>
+                    <div class="stat-label">Specificity for Detecting CAD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Stress Imaging -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 10 OF 15</div>
+            <h2>Stress Imaging: Echocardiography and Nuclear</h2>
+            
+            <h3>When to Use Stress Imaging</h3>
+            <div class="info-box">
+                <h4>💡 Stress Imaging Preferred When:</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Abnormal baseline ECG:</strong> LBBB, LVH, paced rhythm, >1 mm ST depression</li>
+                    <li><strong>Cannot exercise:</strong> Orthopedic, neurologic limitations</li>
+                    <li><strong>Prior equivocal exercise ECG</strong></li>
+                    <li><strong>Post-revascularization:</strong> Evaluating PCI or CABG</li>
+                    <li><strong>Risk stratification:</strong> Known CAD, assessing ischemic burden</li>
+                </ul>
+            </div>
+            
+            <h3>Comparison of Stress Imaging Modalities</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Stress Echo</th>
+                        <th>Nuclear (SPECT/PET)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sensitivity</strong></td>
+                        <td>85-90%</td>
+                        <td>85-90%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Specificity</strong></td>
+                        <td>80-85%</td>
+                        <td>70-75%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stress Method</strong></td>
+                        <td>Exercise or dobutamine</td>
+                        <td>Exercise or vasodilator</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Assessment</strong></td>
+                        <td>Wall motion abnormalities</td>
+                        <td>Perfusion defects</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Radiation</strong></td>
+                        <td>None</td>
+                        <td>Yes (SPECT 10-15 mSv)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cost</strong></td>
+                        <td>$$ (lower)</td>
+                        <td>$$$ (higher)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Limitations</strong></td>
+                        <td>Operator-dependent, poor windows</td>
+                        <td>Radiation, attenuation artifacts</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Interpretation</h3>
+            <ul>
+                <li><strong>Normal:</strong> No wall motion abnormalities or perfusion defects → Excellent prognosis (<1% annual event rate)</li>
+                <li><strong>Inducible ischemia:</strong> New wall motion abnormality or reversible perfusion defect → Significant CAD likely</li>
+                <li><strong>Fixed defect:</strong> Prior MI/scar</li>
+                <li><strong>Ischemic burden:</strong> % of LV with inducible ischemia; >10% is high-risk</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Coronary CT Angiography -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 11 OF 15</div>
+            <h2>Coronary CT Angiography (CCTA)</h2>
+            
+            <h3>Overview and Indications</h3>
+            <div class="info-box success">
+                <h4>✓ Ideal Candidates for CCTA</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Low-intermediate pre-test probability</strong> of CAD (10-50%)</li>
+                    <li><strong>Unable to exercise</strong> or equivocal stress test</li>
+                    <li><strong>Acute chest pain</strong> with low-intermediate risk (ED rule-out)</li>
+                    <li><strong>Anomalous coronary arteries</strong> suspected</li>
+                </ul>
+            </div>
+            
+            <h3>Advantages and Limitations</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Advantages</th>
+                        <th>Limitations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Excellent negative predictive value</strong> (95-99%)</td>
+                        <td>Radiation exposure (2-8 mSv)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Visualizes coronary anatomy directly</strong></td>
+                        <td>Requires contrast (nephrotoxic)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Assesses plaque burden</strong></td>
+                        <td>Overestimates stenosis with calcification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Non-invasive</strong></td>
+                        <td>Requires low heart rate (<65 bpm)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fast (5-10 minutes)</strong></td>
+                        <td>Not useful if CAC score >400</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Test Performance</h3>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Sensitivity (Detects Stenosis ≥50%)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">83%</div>
+                    <div class="stat-label">Specificity</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Negative Predictive Value (Excellent for Rule-Out)</div>
+                </div>
+            </div>
+            
+            <h3>Clinical Decision-Making</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CCTA Result</th>
+                        <th>Next Step</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Normal (no CAD)</strong></td>
+                        <td>Reassurance, risk factor modification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Non-obstructive CAD (<50%)</strong></td>
+                        <td>Medical therapy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moderate CAD (50-69%)</strong></td>
+                        <td>Functional testing (stress or FFR-CT)</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Severe CAD (≥70%)</strong></td>
+                        <td>Consider invasive angiography</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 12: Invasive Coronary Angiography -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 12 OF 15</div>
+            <h2>Invasive Coronary Angiography: The Gold Standard</h2>
+            
+            <h3>Indications for Coronary Angiography</h3>
+            <div class="info-box alert">
+                <h4>⚠️ When to Proceed to Invasive Angiography</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Acute coronary syndrome</strong> (STEMI, high-risk NSTEMI/UA)</li>
+                    <li><strong>High-risk stress test</strong> (large ischemic burden)</li>
+                    <li><strong>CCS Class III-IV angina</strong> despite medical therapy</li>
+                    <li><strong>Severe CAD on CCTA</strong> (≥70% stenosis, left main disease)</li>
+                    <li><strong>Survivors of sudden cardiac death</strong></li>
+                    <li><strong>Heart failure</strong> with suspected ischemic etiology</li>
+                </ul>
+            </div>
+            
+            <h3>Procedure Overview</h3>
+            <ul>
+                <li><strong>Access:</strong> Radial (preferred, lower bleeding) or femoral artery</li>
+                <li><strong>Catheters:</strong> Advanced to coronary ostia, contrast injected</li>
+                <li><strong>Views:</strong> Multiple projections to visualize stenoses</li>
+                <li><strong>Duration:</strong> 20-45 minutes</li>
+                <li><strong>Recovery:</strong> 2-6 hours observation</li>
+            </ul>
+            
+            <h3>Advantages and Risks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Advantages</th>
+                        <th>Risks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gold standard</strong> for CAD diagnosis</td>
+                        <td>Bleeding/hematoma (1-5%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Precise stenosis quantification</strong></td>
+                        <td>Contrast-induced nephropathy (2-7%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enables PCI</strong> (same setting)</td>
+                        <td>Stroke (0.1-0.2%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Assesses collaterals, TIMI flow</strong></td>
+                        <td>MI (0.05-0.1%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Guides revascularization</strong></td>
+                        <td>Death (0.1-0.2%)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Adjunctive Technologies</h3>
+            <ul>
+                <li><strong>Fractional Flow Reserve (FFR):</strong> FFR ≤0.80 indicates hemodynamically significant stenosis</li>
+                <li><strong>Intravascular Ultrasound (IVUS):</strong> Cross-sectional imaging, stent optimization</li>
+                <li><strong>Optical Coherence Tomography (OCT):</strong> High-resolution plaque characterization</li>
+            </ul>
+            
+            <div class="takeaway">
+                <strong>Decision:</strong> Reserve for patients where revascularization is being considered or high-risk features warrant invasive evaluation.
+            </div>
+        </div>
+
+        <!-- Slide 13: Pre-Test Probability -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 13 OF 15</div>
+            <h2>Pre-Test Probability and Test Selection</h2>
+            
+            <h3>Estimating Pre-Test Probability</h3>
+            <div class="info-box">
+                <h4>💡 Factors Influencing Pre-Test Probability</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Age and sex</strong></li>
+                    <li><strong>Symptom typicality</strong> (typical, atypical, non-cardiac)</li>
+                    <li><strong>Risk factors:</strong> Diabetes, HTN, hyperlipidemia, smoking, family history</li>
+                    <li><strong>Prior CAD history</strong></li>
+                </ul>
+            </div>
+            
+            <h3>Updated CAD Consortium Clinical Pre-Test Probability</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Age/Sex</th>
+                        <th>Typical Angina</th>
+                        <th>Atypical Angina</th>
+                        <th>Non-Cardiac Pain</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Men 30-39</strong></td>
+                        <td>59%</td>
+                        <td>29%</td>
+                        <td>18%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Men 40-49</strong></td>
+                        <td>69%</td>
+                        <td>38%</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Men 50-59</strong></td>
+                        <td>77%</td>
+                        <td>49%</td>
+                        <td>34%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Men 60-69</strong></td>
+                        <td>84%</td>
+                        <td>59%</td>
+                        <td>44%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Women 30-39</strong></td>
+                        <td>28%</td>
+                        <td>10%</td>
+                        <td>5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Women 40-49</strong></td>
+                        <td>37%</td>
+                        <td>14%</td>
+                        <td>8%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Women 50-59</strong></td>
+                        <td>47%</td>
+                        <td>20%</td>
+                        <td>12%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Women 60-69</strong></td>
+                        <td>58%</td>
+                        <td>28%</td>
+                        <td>17%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Risk Category Definitions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Risk Category</th>
+                        <th>Pre-Test Probability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Low</strong></td>
+                        <td><15%</td>
+                    </tr>
+                    <tr style="background: #FFF3E0;">
+                        <td><strong>Intermediate</strong></td>
+                        <td>15-65%</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>High</strong></td>
+                        <td>>65%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 14: Diagnostic Algorithm -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 14 OF 15</div>
+            <h2>Evidence-Based Diagnostic Algorithm</h2>
+            
+            <h3>ACC/AHA Recommended Approach</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pre-Test Probability</th>
+                        <th>Recommended Initial Test</th>
+                        <th>Rationale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Low (<15%)</strong></td>
+                        <td>No testing OR CCTA if reassurance needed</td>
+                        <td>Testing likely yields false positives</td>
+                    </tr>
+                    <tr style="background: #FFF3E0;">
+                        <td><strong>Intermediate (15-65%)</strong></td>
+                        <td><strong>Exercise ECG</strong> (if able + normal ECG)<br>OR<br><strong>Stress imaging</strong> (cannot exercise or abnormal ECG)<br>OR<br><strong>CCTA</strong> (low-intermediate)</td>
+                        <td>Optimal range for testing</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>High (>65%)</strong></td>
+                        <td><strong>Stress imaging</strong> (risk stratification)<br>OR<br><strong>Coronary angiography</strong> (high-risk features)</td>
+                        <td>Focus on extent/severity</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Additional Considerations</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clinical Scenario</th>
+                        <th>Preferred Test</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Able to exercise + normal ECG</strong></td>
+                        <td>Exercise ECG</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cannot exercise</strong></td>
+                        <td>Pharmacologic stress imaging</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LBBB, paced rhythm</strong></td>
+                        <td>Stress imaging</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prior PCI or CABG</strong></td>
+                        <td>Stress imaging</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Low-intermediate risk, rule-out CAD</strong></td>
+                        <td>CCTA</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acute chest pain (ED)</strong></td>
+                        <td>CCTA (rapid rule-out)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="takeaway">
+                <strong>Personalized Approach:</strong> Test selection should integrate pre-test probability, patient functional status, ECG findings, and clinical goals.
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">SLIDE 15 OF 15</div>
+            <h2>Summary: Key Takeaways</h2>
+            
+            <div style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white; padding: 30px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: var(--accent-gold); margin-bottom: 20px; font-size: 1.8rem;">🎯 Essential Points to Remember</h3>
+                
+                <ol style="font-size: 1.1rem; line-height: 2; margin-left: 20px;">
+                    <li><strong>Classic Angina Triad:</strong> Substernal chest discomfort, provoked by exertion/stress, relieved by rest/nitroglycerin</li>
+                    
+                    <li><strong>Atypical Presentations:</strong> Women, elderly, diabetics often present without chest pain—watch for dyspnea, fatigue, nausea</li>
+                    
+                    <li><strong>Pre-Test Probability:</strong> Use Diamond-Forrester or CAD Consortium criteria to guide test selection</li>
+                    
+                    <li><strong>First-Line Tests:</strong> ECG always; stress testing (exercise ECG if able, imaging if not); CCTA for low-intermediate risk</li>
+                    
+                    <li><strong>Stress Test Choice:</strong> Exercise ECG if able to exercise + normal baseline ECG; stress imaging if cannot exercise or abnormal ECG</li>
+                    
+                    <li><strong>Coronary Angiography:</strong> Gold standard but invasive; reserved for high-risk or failed non-invasive testing</li>
+                    
+                    <li><strong>Diagnostic Accuracy:</strong> Exercise ECG 68% sensitivity; stress imaging 85-90%; CCTA 95% sensitivity, 83% specificity</li>
+                    
+                    <li><strong>Clinical Judgment:</strong> No test is perfect—integrate symptoms, risk factors, and test results for optimal diagnosis</li>
+                </ol>
+            </div>
+            
+            <div class="quote-box" style="margin-top: 30px;">
+                "Listen to your patient; they are telling you the diagnosis. The examination will give you the leads, and the investigations will confirm or refute them."
+                <div class="quote-author">— Sir William Osler (adapted)</div>
+            </div>
+            
+            <div class="resources" style="margin-top: 30px;">
+                <h4>📚 Additional Resources & Materials</h4>
+                <a href="https://www.acc.org/guidelines/clinical-guidance-topics/chest-pain" class="resource-link" target="_blank">📄 ACC Chest Pain Guidelines</a>
+                <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000768" class="resource-link" target="_blank">🎥 AHA Angina Statement</a>
+                <a href="https://www.jacc.org/doi/10.1016/j.jacc.2021.07.053" class="resource-link" target="_blank">📊 JACC Stress Testing AUC</a>
+                <a href="https://www.nejm.org/doi/full/10.1056/NEJMra1912607" class="resource-link" target="_blank">📖 NEJM CAD Diagnosis</a>
+                <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32519-2/fulltext" class="resource-link" target="_blank">📝 Lancet Stable CAD</a>
+                <a href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.120.047263" class="resource-link" target="_blank">💬 Circulation Imaging Review</a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+            <div style="text-align: center; flex-grow: 1;">
+                <div style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 10px;">
+                    Module 1 • Week 2 • Lecture 5
+                </div>
+                <a href="https://lectures-module1.vercel.app/" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">
+                    ← Back to All Lectures
+                </a>
+            </div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+
+        <!-- Lecture Navigation -->
+        <div style="margin-top: 40px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: var(--primary-blue); text-align: center; margin-bottom: 25px; font-size: 1.4rem;">Module 1 Lectures</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px; text-align: left;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">← Previous Lecture</div>
+                    <a href="lecture_1.4_atherosclerosis_cad.html" style="font-weight: 600; color: var(--primary-blue); text-decoration: none; font-size: 1.05rem;">
+                        Lecture 1.4: Atherosclerosis & CAD
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <a href="https://lectures-module1.vercel.app/" style="display: inline-block; padding: 12px 24px; background: var(--light-blue); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">
+                        📚 View All Lectures
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: right; opacity: 0.5;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">Next Lecture →</div>
+                    <div style="font-weight: 600; color: var(--text-dark);">Coming Soon (Lecture 1.6)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 15;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (n > totalSlides) { currentSlide = totalSlides; }
+            if (n < 1) { currentSlide = 1; }
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            if (slides[currentSlide - 1]) {
+                slides[currentSlide - 1].classList.add('active');
+            }
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            // Update buttons
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        // Jump to specific slide
+        function jumpToSlide(slideNumber) {
+            if (slideNumber > totalSlides) slideNumber = totalSlides;
+            if (slideNumber < 1) slideNumber = 1;
+            currentSlide = slideNumber;
+            showSlide(currentSlide);
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.remove('active');
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.toggle('active');
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'Home') {
+                jumpToSlide(1);
+            } else if (event.key === 'End') {
+                jumpToSlide(totalSlides);
+            }
+        });
+        
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
